@@ -1,0 +1,22 @@
+# LangGraph
+langgraph==1.1.6
+langgraph-checkpoint==4.0.1
+langgraph-prebuilt==1.0.9
+
+# LangChain
+langchain==1.2.15
+langchain-core==1.3.0
+langchain-openai==1.1.12
+langchain-community==0.4.1
+
+# Google Gemini (replaces the tutorial's Qwen model)
+langchain-google-genai==4.2.2
+
+# Web UI
+gradio==6.11.0
+
+# HTTP requests (used by painting_bot)
+requests==2.32.5
+
+# Loads .env
+python-dotenv==1.2.1
