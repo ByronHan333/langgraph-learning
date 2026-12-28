@@ -6,7 +6,7 @@ The graph:  START -> chat -> END
 from langchain_core.messages import HumanMessage
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-from llm import get_llm
+from llm import default_provider, get_llm
 
 
 def build_chatbot(llm):
@@ -36,7 +36,7 @@ def main():
         print(f"Setup problem: {error}")
         return
 
-    print("Chat started. Type 'quit' to stop.")
+    print(f"Chat started with {default_provider()}. Type 'quit' to stop.")
     messages = []  # the bot's memory: the full conversation so far
 
     while True:

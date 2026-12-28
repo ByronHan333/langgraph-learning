@@ -9,7 +9,7 @@ langchain-core==1.3.0
 langchain-openai==1.1.12
 langchain-community==0.4.1
 
-# Google Gemini (replaces the tutorial's Qwen model)
+# Google Gemini (Qwen uses langchain-openai above)
 langchain-google-genai==4.2.2
 
 # Web UI
