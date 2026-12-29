@@ -8,6 +8,8 @@ A small chatbot built while learning [LangGraph](https://docs.langchain.com/oss/
 | [`chatbot_web.py`](src/chatbot_web.py) | A web page made with Gradio, with a model switch |
 | [`chatbot_advanced.py`](src/chatbot_advanced.py) | Streaming: replies appear as they are written |
 
+There is also [`painting_bot.py`](src/painting_bot.py), a separate web page that turns a description into an image. It calls the image APIs directly and doesn't use LangGraph.
+
 ## Setup
 
 You need Python 3.12 and an API key for one provider:
@@ -34,9 +36,19 @@ Open `.env` and add your key. Git ignores this file, so your key won't be commit
 python src/chatbot.py            # terminal
 python src/chatbot_web.py        # web page
 python src/chatbot_advanced.py   # web page with streaming
+python src/painting_bot.py       # image generator (see the note below)
 ```
 
 The web versions open in your browser and can only be reached from your own computer. Press `Ctrl+C` in the terminal to stop them.
+
+### Image generation
+
+The painting bot has been tested only against simulated servers, not with a real generated image. It needs one of these:
+
+- **Gemini:** a Google project with billing turned on. The default image model has no free tier.
+- **Qwen:** an activated Model Studio account. Images are billed individually.
+
+Each click on **Paint** sends one request, and each image may cost money. Check the provider's current prices first.
 
 ## Settings
 
@@ -49,6 +61,8 @@ Set these in `.env`, then restart the chatbot.
 | `DASHSCOPE_API_KEY` | Qwen key |
 | `GEMINI_MODEL` | Optional: use a different Gemini model |
 | `QWEN_MODEL` | Optional: use a different Qwen model |
+| `GEMINI_IMAGE_MODEL` | Optional: use a different Gemini image model |
+| `QWEN_IMAGE_MODEL` | Optional: use a different Qwen image model |
 
 ## How it works
 
@@ -60,7 +74,7 @@ START -> chat -> END
 - **The `chat` node** sends those messages to the model and adds its reply to the list.
 - **Memory** comes from sending the whole conversation each time. It is not saved, so restarting the program or refreshing the page starts a new chat.
 
-All three versions share this graph, which is built in `chatbot.py`. The provider setup is in [`llm.py`](src/llm.py).
+All three chatbots share this graph, which is built in `chatbot.py`. The provider setup is in [`llm.py`](src/llm.py).
 
 ## Troubleshooting
 
