@@ -2,6 +2,8 @@
 
 A small chatbot built while learning [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview). It comes in three versions, each adding one idea to the last. All of them can use Google Gemini or Alibaba Cloud's Qwen.
 
+![The web chatbot, with a Gemini and Qwen model switch above the conversation](docs/screenshot.png)
+
 | Version | What it adds |
 |---|---|
 | [`chatbot.py`](src/chatbot.py) | A chat in the terminal, using a one-step LangGraph graph |
